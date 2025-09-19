@@ -1,0 +1,461 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hospital - Appointment System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>MediCare Hospital</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#book" class="nav-link" data-section="booking">Book Appointment</a></li>
+                <li><a href="#appointments" class="nav-link" data-section="appointments">My Appointments</a></li>
+                <li><a href="#admin" class="nav-link" data-section="admin">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Advanced Medical Care</span>
+                </div>
+                <h1>Welcome to MediCare Hospital</h1>
+                <p>Your health is our priority. Experience world-class medical care with our state-of-the-art facilities
+                    and expert healthcare professionals.</p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>24/7 Emergency Care</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-microscope"></i>
+                        <span>Advanced Diagnostics</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-user-nurse"></i>
+                        <span>Expert Medical Staff</span>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="showSection('booking')">
+                    <i class="fas fa-calendar-plus"></i>
+                    Book Appointment Now
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="medical-imagery">
+                    <div class="medical-card">
+                        <div class="medical-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h4>General Medicine</h4>
+                        <p>Comprehensive healthcare for all ages</p>
+                    </div>
+                    <div class="medical-card">
+                        <div class="medical-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Cardiology</h4>
+                        <p>Advanced heart care specialists</p>
+                    </div>
+                    <div class="medical-card">
+                        <div class="medical-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Neurology</h4>
+                        <p>Expert neurological treatments</p>
+                    </div>
+                    <div class="medical-card">
+                        <div class="medical-icon">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                        <h4>Orthopedics</h4>
+                        <p>Bone and joint care excellence</p>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-user-md"></i>
+                        <h3>50+</h3>
+                        <p>Expert Doctors</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>10,000+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-award"></i>
+                        <h3>15+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="section">
+        <div class="container">
+            <h2><i class="fas fa-calendar-plus"></i> Book Your Appointment</h2>
+            <div class="booking-container">
+                <form id="appointmentForm" class="appointment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Full Name *</label>
+                            <input type="text" id="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientEmail">Email *</label>
+                            <input type="email" id="patientEmail" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number *</label>
+                            <input type="tel" id="patientPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age *</label>
+                            <input type="number" id="patientAge" min="1" max="120" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="department">Department *</label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="general">General Medicine</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor">Doctor *</label>
+                            <select id="doctor" required>
+                                <option value="">Select Doctor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">Appointment Date *</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Preferred Time *</label>
+                            <select id="appointmentTime" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="symptoms">Symptoms/Reason for Visit</label>
+                        <textarea id="symptoms" rows="3"
+                            placeholder="Describe your symptoms or reason for the appointment..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Appointment
+                    </button>
+                </form>
+
+                <div class="booking-info">
+                    <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                    <ul>
+                        <li><i class="fas fa-clock"></i> Appointments are available Monday to Saturday, Emergency case
+                            on Sunday.</li>
+                        <li><i class="fas fa-phone"></i> For emergency, call: +91-9173384264</li>
+                        <li><i class="fas fa-id-card"></i> Please bring a valid ID and insurance card</li>
+                        <li><i class="fas fa-money-bill"></i> Consultation fee: ₹500-₹1500 depending on specialist</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Appointments Section -->
+    <section id="appointments" class="section">
+        <div class="container">
+            <h2><i class="fas fa-calendar-alt"></i> My Appointments</h2>
+            <div class="search-bar">
+                <input type="text" id="searchAppointments" placeholder="Search by name, doctor, or appointment ID...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div id="appointmentsList" class="appointments-list">
+                <!-- Appointments will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="section">
+        <div class="container">
+            <div class="admin-login" id="adminLogin">
+                <div class="login-form">
+                    <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="adminUsername">Username</label>
+                            <input type="text" id="adminUsername" placeholder="Enter username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">Password</label>
+                            <input type="password" id="adminPassword" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+                    </form>
+                    <p class="login-hint">Default: username: admin, password: admin123</p>
+                </div>
+            </div>
+
+            <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <h3 id="totalAppointments">0</h3>
+                            <p>Total Appointments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3 id="pendingAppointments">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3 id="confirmedAppointments">0</h3>
+                            <p>Confirmed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <h3 id="cancelledAppointments">0</h3>
+                            <p>Cancelled</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-controls">
+                    <div class="filter-controls">
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <input type="date" id="dateFilter">
+                        <input type="text" id="adminSearch" placeholder="Search appointments...">
+                    </div>
+                </div>
+
+                <!-- Admin Settings Section -->
+                <div class="admin-settings" style="display: none;">
+                    <h3><i class="fas fa-user-cog"></i> Admin Settings</h3>
+                    <div class="settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password *</label>
+                                <input type="password" id="currentPassword" placeholder="Enter current password"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newAdminUsername">New Username *</label>
+                                <input type="text" id="newAdminUsername" placeholder="Enter new username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newAdminPassword">New Password *</label>
+                                <input type="password" id="newAdminPassword" placeholder="Enter new password" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password *</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+                            </div>
+                        </div>
+                        <div class="settings-actions">
+                            <button type="button" id="saveAdminCreds" class="action-btn btn-confirm">
+                                <i class="fas fa-save"></i> Update Credentials
+                            </button>
+                            <button type="button" id="resetAdminCreds" class="action-btn btn-cancel">
+                                <i class="fas fa-undo"></i> Reset to Default
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor Management Section -->
+                <div class="doctor-management" style="display: none;">
+                    <h3><i class="fas fa-user-md"></i> Doctor Management</h3>
+
+                    <!-- Add New Doctor Form -->
+                    <div class="add-doctor-form">
+                        <h4><i class="fas fa-plus"></i> Add New Doctor</h4>
+                        <form id="addDoctorForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="doctorName">Doctor Name *</label>
+                                    <input type="text" id="doctorName" placeholder="e.g., Dr. John Smith" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="doctorDepartment">Department *</label>
+                                    <select id="doctorDepartment" required>
+                                        <option value="">Select Department</option>
+                                        <option value="cardiology">Cardiology</option>
+                                        <option value="neurology">Neurology</option>
+                                        <option value="orthopedics">Orthopedics</option>
+                                        <option value="pediatrics">Pediatrics</option>
+                                        <option value="dermatology">Dermatology</option>
+                                        <option value="general">General Medicine</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="doctorSpecialization">Specialization *</label>
+                                    <input type="text" id="doctorSpecialization" placeholder="e.g., Heart Surgery"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="submit" class="action-btn btn-confirm">
+                                <i class="fas fa-plus"></i> Add Doctor
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Existing Doctors List -->
+                    <div class="doctors-list">
+                        <h4><i class="fas fa-list"></i> Existing Doctors</h4>
+                        <div class="department-filter">
+                            <select id="departmentFilter">
+                                <option value="">All Departments</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="general">General Medicine</option>
+                            </select>
+                        </div>
+                        <div id="doctorsList" class="doctors-grid">
+                            <!-- Doctors will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="adminAppointmentsList" class="admin-appointments-list">
+                    <!-- Admin appointments will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Modal for appointment details -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Doctor Modal -->
+    <div id="editDoctorModal" class="edit-doctor-modal">
+        <div class="edit-doctor-content">
+            <span class="close">&times;</span>
+            <h3><i class="fas fa-edit"></i> Edit Doctor</h3>
+            <form id="editDoctorForm">
+                <div class="form-group">
+                    <label for="editDoctorName">Doctor Name *</label>
+                    <input type="text" id="editDoctorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDoctorDepartment">Department *</label>
+                    <select id="editDoctorDepartment" required>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="neurology">Neurology</option>
+                        <option value="orthopedics">Orthopedics</option>
+                        <option value="pediatrics">Pediatrics</option>
+                        <option value="dermatology">Dermatology</option>
+                        <option value="general">General Medicine</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editDoctorSpecialization">Specialization *</label>
+                    <input type="text" id="editDoctorSpecialization" required>
+                </div>
+                <div class="modal-actions" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="action-btn btn-confirm">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button type="button" class="action-btn btn-cancel" onclick="closeEditDoctorModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
